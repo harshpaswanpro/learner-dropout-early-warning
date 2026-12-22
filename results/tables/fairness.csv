@@ -1,0 +1,11 @@
+attribute,group,leavers,share_reached
+gender,F,668,0.261976
+gender,M,1044,0.228927
+disability,N,1490,0.224832
+disability,Y,222,0.355856
+age_band,0-35,1185,0.254852
+age_band,35-55,509,0.214145
+age_band,55<=,18,0.166667
+deprivation,Most deprived 30%,566,0.280919
+deprivation,Other areas,1087,0.226311
+deprivation,Unknown,59,0.152542
