@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keep the lights on</title>
+<style>
+:root{--night:#10131c;--wall:#181d2b;--line:#2c3448;--ink:#f3efe6;--soft:#aab0c0;--lamp:255,196,92;--call:#74d0ff;--good:#7fe0a3;--bad:#ff8d7c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+h1{font:600 clamp(30px,5vw,52px)/1.05 Georgia,serif;margin:0 0 10px}
+h2{font:600 clamp(23px,3.4vw,32px)/1.15 Georgia,serif;margin:0 0 8px}
+p{margin:0 0 10px;max-width:68ch}
+.soft{color:var(--soft)}
+section{margin-top:64px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;margin-top:20px}
+.hall{position:relative;background:linear-gradient(#0c0f17,var(--wall));border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.hall svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.seat{position:absolute;padding:0;border:0;background:none;cursor:pointer;border-radius:50%;transform:translate(-50%,-50%)}
+.seat i{position:absolute;inset:22%;border-radius:50%;background:rgb(var(--lamp));opacity:calc(.1 + .9*var(--b));box-shadow:0 0 calc(4px + 13px*var(--b)) calc(3px*var(--b)) rgba(var(--lamp),.75);transition:opacity .5s,box-shadow .5s}
+.seat b{position:absolute;inset:0;display:grid;place-items:center;font:700 12px/1 "Segoe UI",sans-serif;pointer-events:none}
+.seat:hover::before,.seat.on::before{content:"";position:absolute;inset:4%;border-radius:50%;border:1.5px solid var(--ink)}
+.seat:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.seat.called::after{content:"";position:absolute;inset:0;border-radius:50%;border:2.5px solid var(--call)}
+.seat.resting::after{content:"";position:absolute;inset:4%;border-radius:50%;border:1.5px dashed var(--call);opacity:.8}
+.seat.gone i{opacity:0;box-shadow:none}
+.seat.gone b{color:#59617a}
+.seat.now b{font-size:16px}
+.seat.now.saved b{color:var(--good)}.seat.now.lost b{color:var(--bad)}
+.hall.find .seat:not(.hit):not(.gone) i{opacity:.07;box-shadow:none}
+.panel{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--wall);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h3{margin:0 0 6px;font:600 17px/1.2 Georgia,serif}
+.card dl{margin:0;display:grid;grid-template-columns:auto auto;gap:3px 10px;font-size:14px}
+.card dt{color:var(--soft)}.card dd{margin:0;text-align:right}
+.spark{display:flex;align-items:flex-end;gap:2px;height:34px;margin-top:10px}
+.spark i{flex:1;background:rgb(var(--lamp));border-radius:2px 2px 0 0;min-height:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0}
+button.act{font:600 15px/1 "Segoe UI",sans-serif;padding:12px 16px;border-radius:9px;border:1px solid var(--line);background:var(--wall);color:var(--ink);cursor:pointer}
+button.act:hover{border-color:var(--soft)}button.act:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button.act.main{background:rgb(var(--lamp));color:#231803;border-color:transparent}
+button.act[aria-pressed=true]{border-color:rgb(var(--lamp));box-shadow:inset 0 0 0 1px rgb(var(--lamp))}
+button:disabled{opacity:.45;cursor:default}
+.week{font:600 24px/1.1 Georgia,serif}
+.left{display:flex;gap:5px;margin-top:8px}
+.left i{width:15px;height:15px;border-radius:50%;border:2px solid var(--call)}.left i.used{background:var(--call)}
+.say{min-height:3em;margin:14px 0 0}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);margin-top:8px}
+.score{display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:center;margin:14px 0;max-width:640px}
+.score div{height:16px;background:var(--line);border-radius:4px;overflow:hidden}.score div i{display:block;height:100%;background:rgb(var(--lamp));border-radius:0 4px 4px 0}
+.score .you i{background:var(--call)}
+.tens{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:10px;max-width:300px}
+.grid i{aspect-ratio:1;border-radius:50%;background:#262d40;transition:background .3s,box-shadow .3s}
+.grid i.lit{background:rgb(var(--lamp));box-shadow:0 0 8px rgba(var(--lamp),.55)}
+.big{font:600 34px/1 Georgia,serif}
+input[type=range]{width:min(440px,100%);accent-color:rgb(var(--lamp));height:28px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}
+.col{display:flex;flex-direction:column;justify-content:flex-end;height:230px}
+.col i{display:block;background:rgb(var(--lamp));border-radius:4px 4px 0 0;transition:height .5s}
+.col b{font:600 21px/1.3 Georgia,serif}
+.steps span{font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:6px;display:block}
+table{border-collapse:collapse;font-size:14px;margin-top:10px}td,th{padding:4px 12px 4px 0;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+details{margin-top:18px}summary{cursor:pointer;color:var(--soft)}.scroll{overflow-x:auto}
+a{color:var(--call)}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.tens{grid-template-columns:1fr 1fr}.steps{gap:6px}.steps span{font-size:12px}.col b{font-size:16px}}
+@media(max-width:480px){.tens{grid-template-columns:1fr}.grid{max-width:240px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Keep the lights on</h1>
+<p>Each lamp is a real learner on an online course. A lamp dims when its learner studies less than the others, and goes out when they quit. You can phone 12 people every four weeks. <b>Can you reach the ones who are about to leave?</b></p>
+
+<div class="stage">
+  <div>
+    <div class="hall" id="hall" role="group" aria-label="Lecture hall. Use the arrow keys to move between learners and Enter to call one."></div>
+    <div class="key"><span>Bright: busy</span><span>Dim: quiet</span><span style="color:var(--call)">◯ you are calling</span><span style="color:var(--good)">✓ left, but you called in time</span><span style="color:var(--bad)">✕ left without a call</span></div>
+  </div>
+  <div class="panel">
+    <div class="card"><div class="week" id="week"></div><div class="soft" id="round"></div><div class="left" id="left" role="img"></div></div>
+    <div class="card" id="who" aria-live="polite"></div>
+    <div class="card"><h3>Light up only</h3><div class="bar" style="margin-top:4px"><button class="act" id="f1" aria-pressed="false">Missed latest work</button><button class="act" id="f2" aria-pressed="false">Quiet 8+ days</button></div></div>
+  </div>
+</div>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="bar"><button class="act main" id="go">Let four weeks pass</button><button class="act" id="watch">Watch the model play</button><button class="act" id="again">Start again</button></div>
+<div id="end"></div>
+
+<section>
+<h2>How many calls can you afford?</h2>
+<p>The full test covers <span id="tested"></span> learners who left, across seven courses. Move the slider and see how many of every 100 leavers get a call in the four weeks before they go.</p>
+<p><label for="cap" id="capText"></label><br><input type="range" id="cap" min="0" step="1"></p>
+<div class="tens" id="tens"></div>
+<p class="say" id="capSay"></p>
+</section>
+
+<section>
+<h2>Where each course loses people</h2>
+<p>Out of every 100 people who enrolled, how many reached each step. Pick a course.</p>
+<div class="bar" id="courses"></div>
+<div class="steps" id="steps"></div>
+<p class="say" id="stepSay"></p>
+<details><summary>Show this as a table</summary><div class="scroll"><table id="table"></table></div></details>
+</section>
+
+<section class="soft">
+<p>A call "in time" is one made in the 28 days before the learner left. The data cannot tell us whether a call would have changed their mind. Risk scores use study activity, coursework, past attempts and course load, and never gender, age, region or disability.</p>
+<p>Data: Kuzilek, Hlosta and Zdrahal, <a href="https://doi.org/10.24432/C5KK69">Open University Learning Analytics dataset</a>, CC BY 4.0. Learners are anonymous. The hall is a random sample of 240 from one course.</p>
+</section>
+</main>
+<script>
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id), N = D.learners.length, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const day = w => w * 7 - 1, lastDay = day(D.rounds.at(-1)) + D.horizon;
+let round, week, calls, over, busy, cur = 0, run = 0, find = null, auto = false;
+const seats = [];
+
+// ---- the hall ----
+const hall = $('hall'), desks = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+hall.append(desks);
+let perRow = 30;
+for (let i = 0; i < N; i++) {
+  const b = document.createElement('button');
+  b.className = 'seat'; b.type = 'button'; b.tabIndex = i ? -1 : 0; b.innerHTML = '<i></i><b></b>';
+  b.onmouseenter = b.onfocus = () => show(i);
+  b.onclick = () => toggle(i);
+  b.onkeydown = e => {
+    const to = {ArrowRight: 1, ArrowLeft: -1, ArrowDown: perRow, ArrowUp: -perRow}[e.key];
+    if (to && seats[i + to]) { e.preventDefault(); b.tabIndex = -1; seats[i + to].tabIndex = 0; seats[i + to].focus(); }
+  };
+  seats.push(b); hall.append(b);
+}
+function layout() {
+  const W = hall.clientWidth; perRow = W < 560 ? 15 : 30;
+  const rows = Math.ceil(N / perRow), mid = (perRow - 1) / 2, gap = (W - 26) / perRow, size = Math.min(34, Math.max(20, gap * 1.02));
+  const high = Math.max(size * 1.12, W < 560 ? 0 : 47), dip = W < 560 ? 12 : 46, top = 34;
+  let d = '';
+  const at = (r, c) => { const u = (c - mid) / mid, wide = .74 + .26 * r / (rows - 1); return [W / 2 + (c - mid) * gap * wide, top + r * high + dip * u * u]; };
+  seats.forEach((b, i) => { const [x, y] = at(Math.floor(i / perRow), i % perRow); b.style.cssText = `left:${x}px;top:${y}px;width:${size}px;height:${size}px;--b:${b.style.getPropertyValue('--b') || 0}`; });
+  for (let r = 0; r < rows; r++) { let p = ''; for (let c = -.6; c <= perRow - .4; c += .7) { const [x, y] = at(r, c); p += (p ? 'L' : 'M') + x.toFixed(1) + ' ' + (y + size * .55).toFixed(1); } d += `<path d="${p}" fill="none" stroke="#2c3448" stroke-width="3"/>`; }
+  desks.innerHTML = d;
+  hall.style.height = top + (rows - 1) * high + dip + size * .55 + 24 + 'px';
+}
+
+const gone = (i, d) => D.learners[i][1] !== null && D.learners[i][1] <= d;
+const inTime = i => calls[i].some(w => D.learners[i][1] > day(w) && D.learners[i][1] <= day(w) + D.horizon);
+const resting = i => calls[i].some(w => w !== week && week - w < D.rest);
+const used = () => calls.filter(c => c.includes(week)).length;
+const facts = i => D.learners[i][2][round];
+
+function paint(before) {
+  seats.forEach((b, i) => {
+    const out = gone(i, day(week)), fresh = out && before !== undefined && !gone(i, before), f = facts(i);
+    b.style.setProperty('--b', out ? 0 : (+D.learners[i][0][week - 1] || 0) / 9);
+    b.className = 'seat' + (out ? ' gone' : '') + (fresh ? ' now ' + (inTime(i) ? 'saved' : 'lost') : '') + (!out && !over && calls[i].includes(week) ? ' called' : !out && !over && resting(i) ? ' resting' : '')
+      + (find && f && (find === 'f1' ? f[3] : f[0] > 7) ? ' hit' : '');
+    b.lastChild.textContent = out ? (fresh ? (inTime(i) ? '✓' : '✕') : '·') : '';
+    b.setAttribute('aria-label', `Seat ${i + 1}, ${out ? 'left the course' : 'activity ' + (+D.learners[i][0][week - 1] || 0) + ' of 9' + (calls[i].includes(week) ? ', calling' : '')}`);
+  });
+  hall.classList.toggle('find', !!find);
+  $('week').textContent = over ? 'Course over' : 'Week ' + week;
+  $('round').textContent = over ? `${D.leavers} of these ${N} left along the way` : `Round ${round + 1} of ${D.rounds.length}. ${D.calls - used()} calls left.`;
+  $('left').innerHTML = Array.from({length: D.calls}, (_, k) => `<i class="${k < used() ? 'used' : ''}"></i>`).join('');
+  $('left').setAttribute('aria-label', `${used()} of ${D.calls} calls used`);
+}
+function show(i) {
+  seats[cur].classList.remove('on'); cur = i; seats[i].classList.add('on');
+  const [act, left] = D.learners[i], f = facts(i), out = gone(i, day(week)), seen = act.slice(Math.max(0, week - 12), week);
+  let h = `<h3>Seat ${i + 1}</h3>`;
+  if (out) h += `<p>Left the course in week ${Math.floor(left / 7) + 1}. ${left <= day(D.rounds[0]) ? '' : inTime(i) ? 'You had called in time.' : 'No call in the four weeks before.'}</p>`;
+  else if (f && !over) h += `<dl><dt>Last seen</dt><dd>${f[0] >= 28 ? '28+ days ago' : f[0] <= 0 ? 'today' : f[0] === 1 ? 'yesterday' : f[0] + ' days ago'}</dd><dt>Coursework missed</dt><dd>${f[1] ? f[2] + ' of ' + f[1] : 'none due yet'}</dd><dt>Latest piece</dt><dd>${f[1] ? (f[3] ? 'missed' : 'handed in') : '–'}</dd><dt>Average score</dt><dd>${f[4] < 0 ? '–' : f[4]}</dd></dl>`;
+  else h += '<p>Stayed to the end.</p>';
+  h += `<div class="spark" role="img" aria-label="Activity over recent weeks">${[...seen].map(c => `<i style="height:${c === '-' ? 0 : 8 + c * 10}%"></i>`).join('')}</div><div class="soft" style="font-size:13px">Activity, last ${seen.length} weeks</div>`;
+  $('who').innerHTML = h;
+}
+function toggle(i) {
+  show(i);
+  if (over || busy || auto || gone(i, day(week))) return;
+  if (calls[i].includes(week)) calls[i].pop();
+  else if (resting(i)) return say('You called this learner last round. Give them a few weeks.');
+  else if (used() >= D.calls) return say('No calls left this round. Click a chosen learner to take a call back.');
+  else calls[i].push(week);
+  paint(); seats[i].classList.add('on');
+}
+const say = t => { $('say').textContent = t; };
+const wait = ms => new Promise(r => setTimeout(r, still ? 0 : ms));
+
+async function pass() {
+  if (busy || over) return;
+  busy = true; const mine = run, start = day(week), final = round === D.rounds.length - 1, stop = final ? week + D.horizon / 7 : D.rounds[round + 1];
+  $('go').disabled = true;
+  while (week < stop) {
+    week++; if (week >= stop && !final) round++;
+    paint(start); await wait(auto ? 260 : 520); if (mine !== run) return;
+  }
+  const out = D.learners.map((_, i) => i).filter(i => gone(i, day(week)) && !gone(i, start)), hit = out.filter(inTime).length;
+  if (final) { over = true; paint(start); finish(); }
+  else { paint(start); say(`${out.length || 'Nobody'} left. ${out.length ? (hit ? `You had called ${hit} of them in time.` : 'None of them had a call in time.') : ''} Who will you call now?`); }
+  busy = false; $('go').disabled = over; show(cur);
+}
+function finish() {
+  const leavers = D.learners.map((_, i) => i).filter(i => D.learners[i][1] > day(D.rounds[0]) && D.learners[i][1] <= lastDay && D.learners[i][1] !== null);
+  const you = leavers.filter(inTime).length, rows = [[auto ? 'This game (the model)' : 'You', you, 'you'], ['The model', D.reach.model], ['Spreadsheet rule', D.reach.rule], ['Calling at random', D.reach.random]];
+  if (auto) rows.shift();
+  $('end').innerHTML = `<h2 style="margin-top:24px">Leavers reached in time, out of ${leavers.length}</h2><div class="score">${rows.map(([n, v, c]) => `<span>${n}</span><div class="${c || ''}"><i style="width:${100 * v / leavers.length}%"></i></div><b>${v}</b>`).join('')}</div><p class="soft">Everyone played with the same ${D.calls} calls per round. One hall is a small sample, so luck matters here. The next part shows the full test.</p>`;
+  say(auto ? 'That is how the model spends its calls.' + (D.reach.model < D.reach.rule ? ' In this hall the simple rule was luckier. Over all ' + D.tested.toLocaleString('en') + ' leavers in the full test, the model did better.' : '') : `You reached ${you} of ${leavers.length}. ${you > D.reach.model ? 'You beat the model.' : you > D.reach.random ? 'Better than calling at random.' : 'Calling at random does about as well. Try the two filters.'}`);
+}
+async function watchModel() {
+  reset(); auto = true; const mine = run; $('go').disabled = true;
+  while (!over && mine === run) {
+    D.picks.model[round].forEach(i => calls[i].push(week)); paint();
+    say('The model picks its ' + D.calls + ' calls for week ' + week + '.');
+    await wait(1100); if (mine !== run) return; await pass(); if (mine !== run) return; await wait(500);
+  }
+}
+function reset() {
+  run++; round = 0; week = D.rounds[0]; calls = D.learners.map(() => []); over = busy = auto = false; find = null;
+  ['f1', 'f2'].forEach(k => $(k).setAttribute('aria-pressed', false)); $('end').innerHTML = ''; $('go').disabled = false;
+  paint(); show(cur); say(`Point at a lamp to see how that learner is doing. Click it to call them. You have ${D.calls} calls.`);
+}
+$('go').onclick = pass; $('again').onclick = reset; $('watch').onclick = watchModel;
+['f1', 'f2'].forEach(k => $(k).onclick = () => { find = find === k ? null : k; ['f1', 'f2'].forEach(j => $(j).setAttribute('aria-pressed', find === j)); paint(); if (find && !document.querySelector('.seat.hit')) say(find === 'f1' ? 'No coursework has been due yet. Try again next round.' : 'Nobody has been quiet that long.'); });
+
+// ---- capacity ----
+$('tested').textContent = D.tested.toLocaleString('en');
+$('cap').max = D.policy.length - 1; $('cap').value = 1;
+$('tens').innerHTML = ['The model', 'Spreadsheet rule', 'Calling at random'].map(n => `<div><span class="big"></span> <span class="soft">${n}</span><div class="grid" aria-hidden="true">${'<i></i>'.repeat(100)}</div></div>`).join('');
+$('cap').oninput = () => {
+  const [share, ...v] = D.policy[$('cap').value], n = v.map(x => Math.round(x * 100));
+  $('capText').textContent = `Call ${Math.round(share * 100)} of every 100 learners each week`;
+  $('cap').setAttribute('aria-valuetext', $('capText').textContent);
+  [...$('tens').children].forEach((d, k) => { d.firstChild.textContent = n[k]; d.querySelectorAll('i').forEach((e, j) => e.classList.toggle('lit', j < n[k])); });
+  $('capSay').textContent = v[0] / v[1] > 1.2 ? `With this few calls the model is worth having: it reaches ${n[0]} where the simple rule reaches ${n[1]}.` : 'With this many calls the simple rule does almost as well. It ranks learners by missed coursework and days quiet, and fits in a spreadsheet.';
+};
+$('cap').oninput();
+
+// ---- funnel ----
+const names = ['Enrolled', 'There on day 1', 'First coursework', 'Halfway', 'Passed'];
+$('steps').innerHTML = names.map(n => `<div><div class="col"><b></b><i></i></div><span>${n}</span></div>`).join('');
+$('courses').innerHTML = D.funnel.map(f => `<button class="act">${f[0]}</button>`).join('');
+function course(k) {
+  const [name, ...v] = D.funnel[k], pct = v.map(x => 100 * x / v[0]);
+  [...$('courses').children].forEach((b, j) => b.setAttribute('aria-pressed', j === k));
+  [...$('steps').children].forEach((s, j) => { s.querySelector('b').textContent = Math.round(pct[j]); s.querySelector('i').style.height = pct[j] * 1.9 + 'px'; });
+  let worst = 1; for (let j = 2; j < 5; j++) if (pct[j - 1] - pct[j] > pct[worst - 1] - pct[worst]) worst = j;
+  $('stepSay').textContent = `${name} had ${v[0].toLocaleString('en')} enrolments. The largest loss is between "${names[worst - 1].toLowerCase()}" and "${names[worst].toLowerCase()}": ${Math.round(pct[worst - 1] - pct[worst])} of every 100.`;
+}
+[...$('courses').children].forEach((b, k) => b.onclick = () => course(k));
+course(D.funnel.findIndex(f => f[0] === D.course));
+$('table').innerHTML = `<tr><th>Course</th>${names.map(n => `<th>${n}</th>`).join('')}</tr>` + D.funnel.map(f => `<tr>${f.map(x => `<td>${x.toLocaleString('en')}</td>`).join('')}</tr>`).join('');
+
+layout(); reset(); addEventListener('resize', layout);
+</script>
+</body>
+</html>
