@@ -1,0 +1,176 @@
+course,intake,week,learner_id,risk_next_28_days,why,days_since_seen,coursework_missed,coursework_due,average_score
+AAA,2014J,12,2168833,0.1235,missed the latest coursework; not seen for 28 days or more; average score 24,28,1,2,24.0
+AAA,2014J,12,266524,0.1186,not seen for 14 days; average score 48,14,0,2,48.0
+AAA,2014J,12,2540168,0.1036,missed the latest coursework; studying less than half as much as before; average score 44,4,1,2,44.0
+AAA,2014J,12,337748,0.0968,missed the latest coursework; not seen for 28 days or more; average score 44,28,1,2,44.0
+AAA,2014J,12,2045084,0.0795,missed the latest coursework; not seen for 28 days or more,28,1,2,72.0
+AAA,2014J,12,2474849,0.0764,missed the latest coursework; not seen for 28 days or more; average score 35,28,1,2,35.0
+AAA,2014J,12,677281,0.0752,missed the latest coursework; has missed 2 of 2 pieces so far; not seen for 16 days,16,2,2,
+BBB,2014J,12,522478,0.0978,missed the latest coursework; not seen for 28 days or more,28,1,2,
+BBB,2014J,12,641795,0.0935,missed the latest coursework; has missed 2 of 2 pieces so far; not seen for 28 days or more,28,2,2,
+BBB,2014J,12,678578,0.0877,not seen for 28 days or more; average score 10,28,0,2,10.0
+BBB,2014J,12,649543,0.0864,not seen for 14 days; average score 18,14,0,2,18.0
+BBB,2014J,12,654585,0.0805,missed the latest coursework; not seen for 20 days,20,1,2,
+BBB,2014J,12,119444,0.0795,missed the latest coursework; not seen for 28 days or more,28,1,2,
+BBB,2014J,12,606914,0.0795,missed the latest coursework; not seen for 28 days or more,28,1,2,
+BBB,2014J,12,2682693,0.078,missed the latest coursework; not seen for 21 days,21,1,2,
+BBB,2014J,12,2241250,0.0777,missed the latest coursework; has missed 2 of 2 pieces so far; not seen for 15 days,15,2,2,
+BBB,2014J,12,656352,0.0764,not seen for 15 days; average score 39,15,0,1,39.0
+BBB,2014J,12,653188,0.0742,not seen for 16 days; average score 30,16,0,2,30.0
+BBB,2014J,12,582816,0.073,missed the latest coursework; not seen for 23 days,23,1,2,
+BBB,2014J,12,229326,0.0722,missed the latest coursework; not seen for 14 days,14,1,2,
+BBB,2014J,12,2264569,0.0722,missed the latest coursework; not seen for 14 days,14,1,2,
+BBB,2014J,12,490648,0.069,missed the latest coursework; has missed 2 of 2 pieces so far; not seen for 28 days or more,28,2,2,
+BBB,2014J,12,605186,0.069,missed the latest coursework; has missed 2 of 2 pieces so far; not seen for 28 days or more,28,2,2,
+BBB,2014J,12,646075,0.069,missed the latest coursework; has missed 2 of 2 pieces so far; not seen for 28 days or more,28,2,2,
+BBB,2014J,12,647876,0.069,missed the latest coursework; has missed 2 of 2 pieces so far; not seen for 28 days or more,28,2,2,
+BBB,2014J,12,676011,0.069,missed the latest coursework; has missed 2 of 2 pieces so far; not seen for 28 days or more,28,2,2,
+BBB,2014J,12,678212,0.069,missed the latest coursework; has missed 2 of 2 pieces so far; not seen for 28 days or more,28,2,2,
+BBB,2014J,12,681384,0.069,missed the latest coursework; has missed 2 of 2 pieces so far; not seen for 28 days or more,28,2,2,
+BBB,2014J,12,683536,0.069,missed the latest coursework; has missed 2 of 2 pieces so far; not seen for 28 days or more,28,2,2,
+BBB,2014J,12,688600,0.069,missed the latest coursework; has missed 2 of 2 pieces so far; not seen for 28 days or more,28,2,2,
+BBB,2014J,12,689298,0.069,missed the latest coursework; has missed 2 of 2 pieces so far; not seen for 28 days or more,28,2,2,
+BBB,2014J,12,693934,0.069,missed the latest coursework; has missed 2 of 2 pieces so far; not seen for 28 days or more,28,2,2,
+BBB,2014J,12,2263129,0.069,missed the latest coursework; has missed 2 of 2 pieces so far; not seen for 28 days or more,28,2,2,
+BBB,2014J,12,2459279,0.069,missed the latest coursework; has missed 2 of 2 pieces so far; not seen for 28 days or more,28,2,2,
+BBB,2014J,12,650517,0.0672,missed the latest coursework; has missed 2 of 2 pieces so far,0,2,2,
+BBB,2014J,12,653752,0.0667,missed the latest coursework; not seen for 24 days,24,1,2,
+BBB,2014J,12,679457,0.0651,not seen for 20 days; average score 30,20,0,2,30.0
+BBB,2014J,12,308850,0.0619,missed the latest coursework; not seen for 28 days or more,28,1,2,
+BBB,2014J,12,484550,0.0619,missed the latest coursework; not seen for 28 days or more,28,1,2,
+BBB,2014J,12,588991,0.0619,missed the latest coursework; not seen for 28 days or more,28,1,2,
+BBB,2014J,12,630286,0.0619,missed the latest coursework; not seen for 28 days or more,28,1,2,
+BBB,2014J,12,632473,0.0619,missed the latest coursework; not seen for 28 days or more,28,1,2,
+CCC,2014J,12,683625,0.2655,not seen for 16 days; average score 0,16,0,1,0.0
+CCC,2014J,12,29411,0.2183,not seen for 16 days; average score 14,16,0,1,14.0
+CCC,2014J,12,635410,0.1747,not seen for 17 days; average score 22,17,0,1,22.0
+CCC,2014J,12,445114,0.1663,missed the latest coursework; not seen for 14 days,14,1,1,
+CCC,2014J,12,691195,0.1499,not seen for 16 days; average score 6,16,0,1,6.0
+CCC,2014J,12,581708,0.1474,not seen for 16 days; average score 8,16,0,1,8.0
+CCC,2014J,12,633047,0.1474,not seen for 16 days; average score 8,16,0,1,8.0
+CCC,2014J,12,160536,0.1403,missed the latest coursework; not seen for 15 days,15,1,1,
+CCC,2014J,12,642839,0.1312,not seen for 18 days; average score 32,18,0,1,32.0
+CCC,2014J,12,519057,0.1262,not seen for 18 days; average score 28,18,0,1,28.0
+CCC,2014J,12,542180,0.1255,missed the latest coursework; not seen for 28 days or more,28,1,1,
+CCC,2014J,12,675915,0.1254,missed the latest coursework; not seen for 14 days,14,1,1,
+CCC,2014J,12,515125,0.1215,missed the latest coursework; not seen for 15 days,15,1,1,
+CCC,2014J,12,2415526,0.1215,missed the latest coursework; not seen for 15 days,15,1,1,
+CCC,2014J,12,689527,0.1207,not seen for 28 days or more; average score 18,28,0,1,18.0
+CCC,2014J,12,654755,0.1152,not seen for 15 days; average score 24,15,0,1,24.0
+CCC,2014J,12,526441,0.1142,missed the latest coursework; not seen for 17 days,17,1,1,
+CCC,2014J,12,589441,0.1101,not seen for 16 days; average score 30,16,0,1,30.0
+CCC,2014J,12,498828,0.1083,missed the latest coursework; not seen for 14 days,14,1,1,
+CCC,2014J,12,588842,0.1083,missed the latest coursework; not seen for 14 days,14,1,1,
+CCC,2014J,12,648161,0.1083,missed the latest coursework; not seen for 14 days,14,1,1,
+CCC,2014J,12,1478775,0.1083,missed the latest coursework; not seen for 14 days,14,1,1,
+CCC,2014J,12,654188,0.105,missed the latest coursework; not seen for 15 days,15,1,1,
+CCC,2014J,12,512330,0.1039,missed the latest coursework; not seen for 20 days,20,1,1,
+CCC,2014J,12,2462862,0.1029,missed the latest coursework; not seen for 25 days,25,1,1,
+CCC,2014J,12,423622,0.1017,missed the latest coursework; not seen for 16 days,16,1,1,
+CCC,2014J,12,650787,0.1017,missed the latest coursework; not seen for 16 days,16,1,1,
+CCC,2014J,12,685952,0.1017,missed the latest coursework; not seen for 16 days,16,1,1,
+CCC,2014J,12,691931,0.1017,missed the latest coursework; not seen for 16 days,16,1,1,
+CCC,2014J,12,696515,0.1017,missed the latest coursework; not seen for 16 days,16,1,1,
+CCC,2014J,12,401011,0.1016,not seen for 28 days or more; average score 8,28,0,1,8.0
+CCC,2014J,12,465619,0.1013,studying less than half as much as before; average score 34,0,0,1,34.0
+CCC,2014J,12,517223,0.0996,not seen for 17 days; average score 38,17,0,1,38.0
+CCC,2014J,12,604825,0.0985,missed the latest coursework; not seen for 17 days,17,1,1,
+CCC,2014J,12,643568,0.0985,missed the latest coursework; not seen for 17 days,17,1,1,
+CCC,2014J,12,688117,0.0985,missed the latest coursework; not seen for 17 days,17,1,1,
+DDD,2014J,12,695584,0.1841,missed the latest coursework; not seen for 25 days; average score 28,25,1,3,28.0
+DDD,2014J,12,649761,0.1568,missed the latest coursework; not seen for 19 days; average score 35,19,1,3,35.0
+DDD,2014J,12,385019,0.1521,missed the latest coursework; has missed 2 of 3 pieces so far; not seen for 28 days or more; average score 10,28,2,3,10.0
+DDD,2014J,12,562100,0.15,missed the latest coursework; has missed 2 of 3 pieces so far; not seen for 17 days; average score 30,17,2,3,30.0
+DDD,2014J,12,649963,0.1338,missed the latest coursework; has missed 2 of 3 pieces so far; studying less than half as much as before,3,2,3,60.0
+DDD,2014J,12,588058,0.1307,missed the latest coursework; has missed 2 of 3 pieces so far; not seen for 28 days or more; average score 45,28,2,3,45.0
+DDD,2014J,12,73664,0.1306,missed the latest coursework; has missed 2 of 3 pieces so far; not seen for 28 days or more; average score 40,28,2,3,40.0
+DDD,2014J,12,636243,0.1205,missed the latest coursework; not seen for 22 days; average score 48,22,1,3,48.0
+DDD,2014J,12,686838,0.1176,missed the latest coursework; not seen for 22 days; average score 42,22,1,3,42.0
+DDD,2014J,12,619055,0.1166,missed the latest coursework; not seen for 18 days; average score 48,18,1,3,48.0
+DDD,2014J,12,690669,0.1152,missed the latest coursework; not seen for 26 days,26,1,3,55.0
+DDD,2014J,12,676204,0.1141,missed the latest coursework; has missed 2 of 3 pieces so far; not seen for 23 days; average score 40,23,2,3,40.0
+DDD,2014J,12,648695,0.113,missed the latest coursework; has missed 2 of 3 pieces so far; not seen for 28 days or more; average score 45,28,2,3,45.0
+DDD,2014J,12,636451,0.111,missed the latest coursework; not seen for 19 days,19,1,3,80.0
+DDD,2014J,12,681960,0.1085,missed the latest coursework; has missed 3 of 3 pieces so far; not seen for 28 days or more,28,3,3,
+DDD,2014J,12,580534,0.1042,missed the latest coursework; has missed 2 of 3 pieces so far; studying less than half as much as before; average score 40,0,2,3,40.0
+DDD,2014J,12,598123,0.0982,missed the latest coursework; has missed 2 of 3 pieces so far; not seen for 28 days or more,28,2,3,67.0
+DDD,2014J,12,689527,0.0974,missed the latest coursework; not seen for 28 days or more; average score 42,28,1,3,42.0
+DDD,2014J,12,691428,0.0944,missed the latest coursework; not seen for 14 days,14,1,3,80.0
+DDD,2014J,12,632719,0.092,missed the latest coursework; not seen for 14 days,14,1,3,50.0
+DDD,2014J,12,688843,0.0914,not seen for 17 days; average score 34,17,0,3,34.0
+DDD,2014J,12,656496,0.0914,missed the latest coursework; not seen for 15 days,15,1,3,82.0
+DDD,2014J,12,471976,0.0904,missed the latest coursework; has missed 2 of 3 pieces so far; not seen for 21 days; average score 45,21,2,3,45.0
+DDD,2014J,12,681872,0.0882,missed the latest coursework; has missed 2 of 3 pieces so far; not seen for 14 days,14,2,3,80.0
+DDD,2014J,12,690783,0.0871,missed the latest coursework; has missed 2 of 3 pieces so far; not seen for 28 days or more,28,2,3,55.0
+DDD,2014J,12,640144,0.087,missed the latest coursework; not seen for 28 days or more,28,1,3,52.0
+DDD,2014J,12,698399,0.087,missed the latest coursework; not seen for 28 days or more,28,1,3,52.0
+DDD,2014J,12,690240,0.0836,missed the latest coursework; has missed 3 of 3 pieces so far; studying less than half as much as before,6,3,3,
+EEE,2014J,12,685804,0.2457,missed the latest coursework; not seen for 17 days; average score 18,17,1,2,18.0
+EEE,2014J,12,691978,0.1979,missed the latest coursework; not seen for 28 days or more; average score 0,28,1,2,0.0
+EEE,2014J,12,70827,0.1729,missed the latest coursework; not seen for 17 days,17,1,2,62.0
+EEE,2014J,12,690439,0.1432,missed the latest coursework; not seen for 15 days; average score 39,15,1,2,39.0
+EEE,2014J,12,653177,0.1365,missed the latest coursework; not seen for 26 days; average score 28,26,1,2,28.0
+EEE,2014J,12,688683,0.1154,missed the latest coursework; not seen for 21 days,21,1,2,74.0
+EEE,2014J,12,318855,0.1152,missed the latest coursework; not seen for 19 days; average score 46,19,1,2,46.0
+EEE,2014J,12,646459,0.1134,missed the latest coursework; not seen for 11 days,11,1,2,57.0
+EEE,2014J,12,655558,0.1061,missed the latest coursework; not seen for 19 days,19,1,2,70.0
+EEE,2014J,12,650856,0.0977,missed the latest coursework; not seen for 14 days,14,1,2,96.0
+EEE,2014J,12,653168,0.0964,missed the latest coursework; not seen for 22 days,22,1,2,92.0
+EEE,2014J,12,599429,0.0944,missed the latest coursework; not seen for 18 days,18,1,2,84.0
+EEE,2014J,12,647083,0.0898,missed the latest coursework; not seen for 10 days,10,1,2,88.0
+EEE,2014J,12,683246,0.0894,missed the latest coursework; not seen for 15 days,15,1,2,68.0
+EEE,2014J,12,2484189,0.089,missed the latest coursework; not seen for 16 days,16,1,2,59.0
+EEE,2014J,12,643309,0.0876,missed the latest coursework; not seen for 25 days,25,1,2,86.0
+EEE,2014J,12,649001,0.083,missed the latest coursework; not seen for 13 days; average score 26,13,1,2,26.0
+EEE,2014J,12,600267,0.0814,missed the latest coursework; not seen for 15 days,15,1,2,77.0
+EEE,2014J,12,685292,0.0795,missed the latest coursework; not seen for 28 days or more,28,1,2,83.0
+EEE,2014J,12,641881,0.076,missed the latest coursework; not seen for 20 days,20,1,2,65.0
+FFF,2014J,12,171692,0.1469,not seen for 18 days; average score 16,18,1,2,16.0
+FFF,2014J,12,650716,0.1268,missed the latest coursework; not seen for 15 days,15,1,2,58.0
+FFF,2014J,12,149964,0.1255,missed the latest coursework; has missed 2 of 2 pieces so far; not seen for 28 days or more,28,2,2,
+FFF,2014J,12,52275,0.1246,missed the latest coursework; not seen for 28 days or more; average score 38,28,1,2,38.0
+FFF,2014J,12,643690,0.1216,missed the latest coursework; not seen for 24 days,24,1,2,66.0
+FFF,2014J,12,676627,0.1109,missed the latest coursework; not seen for 21 days,21,1,2,56.0
+FFF,2014J,12,637089,0.1103,missed the latest coursework,2,1,2,78.0
+FFF,2014J,12,689626,0.1046,missed the latest coursework; not seen for 28 days or more,28,1,2,50.0
+FFF,2014J,12,680255,0.1038,missed the latest coursework; not seen for 15 days,15,1,2,82.0
+FFF,2014J,12,683273,0.0964,missed the latest coursework; not seen for 22 days,22,1,2,78.0
+FFF,2014J,12,157225,0.0955,missed the latest coursework; not seen for 27 days,27,1,2,76.0
+FFF,2014J,12,678474,0.0954,missed the latest coursework; has missed 2 of 2 pieces so far; not seen for 18 days,18,2,2,
+FFF,2014J,12,647045,0.0952,missed the latest coursework; not seen for 28 days or more; average score 48,28,1,2,48.0
+FFF,2014J,12,677869,0.0944,missed the latest coursework; studying less than half as much as before,2,1,2,64.0
+FFF,2014J,12,694715,0.0935,missed the latest coursework; has missed 2 of 2 pieces so far; not seen for 28 days or more,28,2,2,
+FFF,2014J,12,2398260,0.0935,missed the latest coursework; has missed 2 of 2 pieces so far; not seen for 28 days or more,28,2,2,
+FFF,2014J,12,688453,0.0916,missed the latest coursework; not seen for 16 days,16,1,2,78.0
+FFF,2014J,12,587509,0.0911,missed the latest coursework; studying less than half as much as before,3,1,2,74.0
+FFF,2014J,12,696672,0.0901,missed the latest coursework; not seen for 11 days,11,1,2,62.0
+FFF,2014J,12,598757,0.0886,missed the latest coursework; not seen for 28 days or more; average score 44,28,1,2,44.0
+FFF,2014J,12,628054,0.0886,missed the latest coursework; has missed 2 of 2 pieces so far; not seen for 25 days,25,2,2,
+FFF,2014J,12,698193,0.0885,missed the latest coursework; not seen for 20 days,20,1,2,60.0
+FFF,2014J,12,85241,0.0867,missed the latest coursework; not seen for 28 days or more; average score 48,28,1,2,48.0
+FFF,2014J,12,648455,0.084,missed the latest coursework; not seen for 28 days or more,28,1,2,58.0
+FFF,2014J,12,678639,0.084,missed the latest coursework; studying less than half as much as before,3,1,2,68.0
+FFF,2014J,12,490297,0.0831,not seen for 24 days; average score 33,24,0,2,33.0
+FFF,2014J,12,275127,0.082,missed the latest coursework; not seen for 28 days or more,28,1,2,50.0
+FFF,2014J,12,590462,0.0815,missed the latest coursework; not seen for 14 days,14,1,2,94.0
+FFF,2014J,12,694376,0.0814,missed the latest coursework; not seen for 15 days,15,1,2,94.0
+FFF,2014J,12,435294,0.0804,missed the latest coursework; has missed 2 of 2 pieces so far; not seen for 28 days or more,28,2,2,
+FFF,2014J,12,698157,0.0804,missed the latest coursework; has missed 2 of 2 pieces so far; not seen for 28 days or more,28,2,2,
+FFF,2014J,12,674260,0.0795,missed the latest coursework; not seen for 28 days or more,28,1,2,86.0
+FFF,2014J,12,685928,0.0795,missed the latest coursework; not seen for 28 days or more,28,1,2,66.0
+FFF,2014J,12,582266,0.0765,not seen for 23 days; average score 46,23,0,2,46.0
+FFF,2014J,12,697160,0.0763,missed the latest coursework; not seen for 28 days or more,28,1,2,56.0
+GGG,2014J,12,690471,0.0976,not seen for 19 days; average score 20,19,0,1,20.0
+GGG,2014J,12,681532,0.0721,missed the latest coursework; not seen for 22 days,22,1,1,
+GGG,2014J,12,680340,0.0689,missed the latest coursework; not seen for 14 days,14,1,1,
+GGG,2014J,12,692171,0.0689,missed the latest coursework; not seen for 14 days,14,1,1,
+GGG,2014J,12,1734156,0.0689,missed the latest coursework; not seen for 14 days,14,1,1,
+GGG,2014J,12,641134,0.0667,missed the latest coursework; not seen for 15 days,15,1,1,
+GGG,2014J,12,646432,0.0604,missed the latest coursework; not seen for 18 days,18,1,1,
+GGG,2014J,12,651954,0.0591,missed the latest coursework; not seen for 28 days or more,28,1,1,
+GGG,2014J,12,686309,0.0591,missed the latest coursework; not seen for 28 days or more,28,1,1,
+GGG,2014J,12,2475886,0.0591,missed the latest coursework; not seen for 28 days or more,28,1,1,
+GGG,2014J,12,694416,0.0569,not seen for 21 days; average score 37,21,0,1,37.0
+GGG,2014J,12,680345,0.055,not seen for 28 days or more; average score 30,28,0,1,30.0
+GGG,2014J,12,677551,0.0531,missed the latest coursework,0,1,1,
+GGG,2014J,12,527039,0.0528,missed the latest coursework; not seen for 22 days,22,1,1,

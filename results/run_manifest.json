@@ -1,0 +1,92 @@
+{
+  "version": "1.0.0",
+  "run_at": "2026-12-22T08:52:55+00:00",
+  "inputs": {
+    "learners.parquet": "d16636aa0a331e06861679897997161b7fa3023853b4da3c9abb699a59894c07",
+    "weekly_activity.parquet": "5e89150867b34e26cb95a8ff460e3b00140b858189f4c16b5f88cd73c1f3973e",
+    "submissions.parquet": "24d7bd8715a79da42345e19ef0811804836119031a6011e82d832c529be17e34",
+    "assessments.csv": "769022d532c6a83a441b6b0b6ca43ee443a43dbb19aa555065554757744c7cd8",
+    "courses.csv": "0248b3d7ce76d736d5b925ca1cf87ad47dffe914ee8e24989b3b196755e55b1e"
+  },
+  "settings": {
+    "warning": {
+      "horizon_days": 28,
+      "first_week": 3,
+      "last_week": 28,
+      "rest_weeks": 4,
+      "weekly_call_share": 0.02,
+      "report_week": 12
+    },
+    "backtest": {
+      "test_intake": "2014J",
+      "call_shares": [
+        0.01,
+        0.02,
+        0.03,
+        0.05,
+        0.08,
+        0.1,
+        0.15
+      ],
+      "random_runs": 5,
+      "seed": 7
+    }
+  },
+  "checks": [
+    {
+      "name": "one row per enrolment",
+      "status": "pass",
+      "detail": "32,593 rows, 32,593 unique"
+    },
+    {
+      "name": "every enrolment has a course",
+      "status": "pass",
+      "detail": "0 without one"
+    },
+    {
+      "name": "weekly_activity matches a learner",
+      "status": "pass",
+      "detail": "0.00% unmatched"
+    },
+    {
+      "name": "submissions matches a learner",
+      "status": "pass",
+      "detail": "0.00% unmatched"
+    },
+    {
+      "name": "scores are between 0 and 100",
+      "status": "pass",
+      "detail": "0 outside the range"
+    },
+    {
+      "name": "activity counts are possible",
+      "status": "pass",
+      "detail": "0 impossible rows"
+    },
+    {
+      "name": "nobody withdrew and also passed",
+      "status": "pass",
+      "detail": "0 rows"
+    },
+    {
+      "name": "withdrawals have a date",
+      "status": "warn",
+      "detail": "93 have no date and are treated as staying"
+    },
+    {
+      "name": "scores are out of 100",
+      "status": "warn",
+      "detail": "BBB 2014J due day 19: 41% scored 0 or 1, so scores are ignored"
+    },
+    {
+      "name": "withdrawals are spread over time",
+      "status": "warn",
+      "detail": "2014J day 12: 723 learners (25% of its withdrawals); 2013J day 0: 252 learners (15% of its withdrawals); 2013B day 27: 140 learners (13% of its withdrawals)"
+    },
+    {
+      "name": "due days are real deadlines",
+      "status": "warn",
+      "detail": "30 of 182 pieces have a due day almost nobody follows, so they are left out"
+    }
+  ]
+}
