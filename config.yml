@@ -1,0 +1,32 @@
+# Every business rule lives here, so a change never needs a code edit.
+paths:
+  data: data
+  output: results
+  database: results/learners.duckdb
+  site: docs/index.html
+
+warning:
+  horizon_days: 28      # a call is "in time" if the learner leaves within the next 28 days
+  first_week: 3         # weeks 1 and 2 are skipped: some intakes removed non-starters in bulk then
+  last_week: 28         # almost nobody withdraws after this
+  rest_weeks: 4         # do not call the same learner again for 4 weeks
+  weekly_call_share: 0.02
+  report_week: 12       # the week shown in the call list and the Excel report
+
+backtest:
+  test_intake: 2014J    # the newest intake is never used for training
+  call_shares: [0.01, 0.02, 0.03, 0.05, 0.08, 0.10, 0.15]
+  random_runs: 5
+  seed: 7
+
+quality:
+  max_unmatched_share: 0.01
+  completion_share: 0.20  # a piece where over 20% score 0 or 1 is treated as pass/fail, and its scores are ignored
+  real_deadline_share: 0.10  # ignore a piece if under 10% of the class handed it in by its listed due day
+  bulk_day_share: 0.10  # warn when one day holds more than 10% of an intake's withdrawals
+
+site:
+  course: CCC
+  learners: 240
+  rounds: [3, 7, 11, 15, 19, 23]   # four weeks apart, the same length as the horizon
+  calls_per_round: 12
