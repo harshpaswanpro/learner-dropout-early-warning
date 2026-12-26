@@ -1,5 +1,7 @@
 # Learner Dropout Early Warning
 
+> **Which learners are about to quit?** A model helps when there is time for few calls. With more callers a simple rule is as good.
+
 Finds online learners who are about to quit, while there is still time to call them. It builds a weekly call list with
 the reasons for each name, tests itself on a course intake it has never seen, and gives an AI agent safe tools to
 investigate the data.
@@ -138,3 +140,5 @@ online, turn on GitHub Pages for the `docs` folder (Settings, Pages, branch `mai
 ## Credit
 
 Data by Kuzilek, Hlosta and Zdrahal, CC BY 4.0: see [`data/README.md`](data/README.md). Code under the MIT licence.
+
+**[See all my projects](https://harshpaswanpro.github.io/)** in one room.
