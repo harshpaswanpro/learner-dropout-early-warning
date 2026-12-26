@@ -9,11 +9,15 @@ investigate the data.
 **Real data:** 32,593 enrolments and 10.7 million activity records from the
 [Open University](https://doi.org/10.24432/C5KK69).
 
-### [▶ Try it live](https://harshpaswanpro.github.io/learner-dropout-early-warning/)
+### [▶ Make the calls](https://harshpaswanpro.github.io/learner-dropout-early-warning/) · [Open the full hall](https://harshpaswanpro.github.io/learner-dropout-early-warning/tool/)
 
-[![The interactive page: lamps dim and go out in a lecture hall as learners leave](assets/hall.gif)](https://harshpaswanpro.github.io/learner-dropout-early-warning/)
+[![A dark lecture hall with 240 small lamps](assets/hall3d.jpg)](https://harshpaswanpro.github.io/learner-dropout-early-warning/)
 
-The page is one file, [`docs/index.html`](docs/index.html), so it also works offline.
+Each lamp is a real learner. Two of them, one phone call: who is about to leave? The numbers come from the full tool behind it:
+
+[![The interactive page: lamps dim and go out in a lecture hall as learners leave](assets/hall.gif)](https://harshpaswanpro.github.io/learner-dropout-early-warning/tool/)
+
+The full tool is one file, [`docs/tool/index.html`](docs/tool/index.html), so it also works offline.
 
 - **Every lamp is a real learner.** It dims as they study less, and goes out when they quit.
 - **You get 12 calls every four weeks.** Try to reach the people who are about to leave, then compare yourself with the
@@ -118,7 +122,7 @@ Needs Python 3.11 or newer. The data is included.
 
 ```bash
 pip install -e ".[dev]"
-dropwatch run                           # writes results/ and docs/index.html, about 10 seconds
+dropwatch run                           # writes results/ and docs/tool/index.html, about 10 seconds
 dropwatch calls --week 12 --course CCC  # one week's call list
 dropwatch-agent                         # tools for an AI agent (run `dropwatch run` first)
 pytest                                  # 37 tests
@@ -142,3 +146,7 @@ online, turn on GitHub Pages for the `docs` folder (Settings, Pages, branch `mai
 Data by Kuzilek, Hlosta and Zdrahal, CC BY 4.0: see [`data/README.md`](data/README.md). Code under the MIT licence.
 
 **[See all my projects](https://harshpaswanpro.github.io/)** in one room.
+
+## The 3D place
+
+The entrance page is written with three.js. Its code is in `web/`. Build it with `npm install && npm run build`.

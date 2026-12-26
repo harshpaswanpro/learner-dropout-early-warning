@@ -3,7 +3,7 @@ paths:
   data: data
   output: results
   database: results/learners.duckdb
-  site: docs/index.html
+  site: docs/tool/index.html
 
 warning:
   horizon_days: 28      # a call is "in time" if the learner leaves within the next 28 days

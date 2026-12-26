@@ -49,7 +49,7 @@ def test_lamps_match_the_learners(page, real):
 
 def test_page_works_offline(page):
     html, _ = page
-    assert "<script src" not in html and "<link" not in html
+    assert "<script src" not in html and "<link" not in html.replace('<link rel="canonical"', "")
     assert html.count("</script>") == 1 and "/*DATA*/" not in html
 
 
